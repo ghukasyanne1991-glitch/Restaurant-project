@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="<%= currentLng %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= t('search.button') %></title>
+    <link rel="stylesheet" href="/stylesheets/search.css">
+
+</head>
+<body>
+<form action="/search" method="GET" class="search-form">
+
+<div class="results">
+    <% if (restaurants.length > 0) { %>
+        <% restaurants.forEach(r => { %>
+            <div class="restaurant-card">
+                <h3><%= r.name %></h3>
+                <p>⭐ <%= r.getDataValue('avg_rating') ? parseFloat(r.getDataValue('avg_rating')).toFixed(1) : '0.0' %></p>
+                <a href="/restaurant/<%= r.id %>"><%= t('detail.menu') %></a>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>Ничего не найдено</p>
+    <% } %>
+</div>
+</form>
+
+
+<script src="/javascripts/search.js"></script>
+</body>
+</html>

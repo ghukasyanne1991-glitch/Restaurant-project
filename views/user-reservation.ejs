@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Подключаем стили для красоты -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<%- include('nav') %>
+
+<div class="container py-5">
+    <h2 class="mb-4 text-center">📅 Мои бронирования</h2>
+
+    <% if (Reservations.length === 0) { %>
+        <div class="alert alert-info shadow-sm text-center">
+            У вас пока нет активных бронирований. <a href="/" class="alert-link">Найти ресторан?</a>
+        </div>
+    <% } else { %>
+        <div class="row">
+            <% Reservations.forEach(res => { %>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary"><%= res.restaurant ? res.restaurant.name : 'Ресторан' %></h5>
+                            <p class="card-text text-muted mb-1 small">📍 <%= res.restaurant ? res.restaurant.address : 'Адрес не указан' %></p>
+                            <hr>
+                            <p class="mb-1"><strong>Дата:</strong> <%= new Date(res.reservationDate).toLocaleString() %></p>
+                            <p class="mb-1"><strong>Гостей:</strong> <%= res.guestsCount %></p>
+                            <p class="mb-3">
+                                <strong>Статус:</strong>
+                                <span class="badge rounded-pill
+                                        <%= res.status === 'confirmed' ? 'bg-success' :
+                                        res.status === 'cancelled' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                                        <%= res.status %>
+                                    </span>
+                            </p>
+
+                            <% if (res.status !== 'cancelled') { %>
+                                <form action="/Reservations/cancel/<%= res.id %>" method="POST" onsubmit="return confirm('Отменить бронь?')">
+                                    <button class="btn btn-outline-danger btn-sm w-100 mt-2">Отменить</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+<!-- Скрипт для работы кнопок Bootstrap -->
+<script src="https://jsdelivr.net"></script>
+</body>
+</html>

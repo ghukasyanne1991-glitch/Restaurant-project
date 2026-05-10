@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="<%= currentLng %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= t('nav.notifications') %></title>
+    <style>
+        .notification-item { padding: 15px; border-bottom: 1px solid #eee; }
+        .unread { background-color: #f0f7ff; border-left: 4px solid #007bff; }
+        .read { opacity: 0.8; }
+        .badge { padding: 5px 8px; border-radius: 50%; font-size: 12px; }
+    </style>
+</head>
+<body>
+<!-- Навигация (обычно это в header.ejs) -->
+<nav style="padding: 20px; border-bottom: 1px solid #ccc;">
+    <a href="/notifications" class="nav-link position-relative" style="text-decoration: none; font-size: 24px;">
+        🔔
+        <span id="notif-badge"
+              class="badge bg-danger"
+              data-user-id="<%= user ? user.id : '' %>"
+              style="background: red; color: white; <%= unreadCount > 0 ? '' : 'display: none;' %>">
+                <%= unreadCount %>
+            </span>
+    </a>
+</nav>
+
+<!-- Основной контент страницы -->
+<div class="container" style="max-width: 600px; margin: 20px auto;">
+    <h2><%= t('nav.notifications') %></h2>
+
+    <% if (notifications && notifications.length > 0) { %>
+        <% notifications.forEach(n => { %>
+            <div class="notification-item <%= n.isRead ? 'read' : 'unread' %>">
+                <p style="margin: 0;"><%= n.message %></p>
+                <small style="color: #888;">
+                    <%= new Date(n.createdAt).toLocaleString(currentLng) %>
+                </small>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p style="text-align: center; color: #999; margin-top: 40px;">
+            <%= t('notifications.empty') || 'У вас пока нет уведомлений' %>
+        </p>
+    <% } %>
+</div>
+
+<!-- Скрипты -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="/javascripts/notifications.js"></script>
+</body>
+</html>

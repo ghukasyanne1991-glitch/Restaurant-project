@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора | Армения</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        .admin-card { border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .chart-container { max-width: 700px; margin: 20px auto; }
+    </style>
+</head>
+<body class="container py-5">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1> Admin Dashboard</h1>
+    <a href="/" class="btn btn-outline-secondary">На главную</a>
+</div>
+
+
+<div class="card admin-card p-4">
+    <h2 class="text-center">Статистика системы Армении</h2>
+    <div class="chart-container">
+        <canvas id="mainChart"
+                data-users="<%= stats.users %>"
+                data-restaurants="<%= stats.restaurants %>"
+                data-reviews="<%= stats.reviews %>">
+        </canvas>
+    </div>
+</div>
+
+
+<!-- График настроения (AI) -->
+<div class="col-lg-4">
+    <div class="card admin-card p-4 h-100">
+        <h5 class="text-center">Настроение (AI)</h5>
+        <div class="chart-container">
+            <canvas id="adminSentimentChart"
+                    data-positive="<%= (typeof sentimentData !== 'undefined') ? sentimentData.positive : 0 %>"
+                    data-negative="<%= (typeof sentimentData !== 'undefined') ? sentimentData.negative : 0 %>"
+                    data-neutral="<%= (typeof sentimentData !== 'undefined') ? sentimentData.neutral : 0 %>">
+            </canvas>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="row text-center mb-5">
+    <div class="col-md-4"><h3> Users: <%= stats.users %></h3></div>
+    <div class="col-md-4"><h3> Restaurants: <%= stats.restaurants %></h3></div>
+    <div class="col-md-4"><h3> Reviews: <%= stats.reviews %></h3></div>
+</div>
+
+<div class="alert alert-info shadow-sm mb-5">
+    <h4> Сейчас на главной (Featured):</h4>
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        <% featured.forEach(f => { %>
+            <span class="badge bg-warning text-dark p-2 fs-6">
+                    <%= f.name %>
+                </span>
+        <% }) %>
+    </div>
+</div>
+
+<hr>
+
+<div class="col-md-4">
+    <div class="card shadow-sm p-3">
+        <h5>Общее настроение отзывов</h5>
+        <canvas id="adminSentimentChart"></canvas>
+    </div>
+</div>
+
+<hr>
+
+<div class="row">
+    <!-- Управление пользователями -->
+    <div class="col-lg-6">
+        <h2 class="mb-3">Управление ролями</h2>
+        <div class="card admin-card p-3">
+            <table class="table align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Пользователь</th>
+                    <th>Текущая роль</th>
+                    <th>Действие</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% users.forEach(u => { %>
+                    <tr>
+                        <td><strong><%= u.username %></strong></td>
+                        <td><span class="badge bg-info text-dark"><%= u.role %></span></td>
+                        <td>
+                            <form action="/admin/user-role" method="POST" class="d-flex gap-2">
+                                <input type="hidden" name="id" value="<%= u.id %>">
+                                <select name="role" class="form-select form-select-sm">
+                                    <option value="user" <%= u.role === 'user' ? 'selected' : '' %>>User</option>
+                                    <option value="owner" <%= u.role === 'owner' ? 'selected' : '' %>>Owner</option>
+                                    <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                                </select>
+                                <button class="btn btn-sm btn-primary">OK</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Управление ресторанами -->
+    <div class="col-lg-6">
+        <h2 class="mb-3">Рестораны</h2>
+        <div class="card admin-card p-3">
+            <% restaurants.forEach(r => { %>
+                <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                    <div>
+                        <h5 class="mb-0"><%= r.name %></h5>
+                        <small class="text-muted"><%= r.city %></small>
+                        <div class="text-warning">
+                            ⭐ <%= r.getDataValue('avg_rating') ? parseFloat(r.getDataValue('avg_rating')).toFixed(1) : '0.0' %>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <form method="POST" action="/admin/feature">
+                            <input type="hidden" name="id" value="<%= r.id %>">
+                            <button type="submit" class="btn btn-sm <%= r.isFeatured ? 'btn-warning' : 'btn-outline-warning' %>" title="В топ">
+                                <%= r.isFeatured ? '★' : '☆' %>
+                            </button>
+                        </form>
+                        <form method="POST" action="/admin/delete-restaurant" onsubmit="return confirm('Вы уверены, что хотите удалить этот ресторан?')">
+                            <input type="hidden" name="id" value="<%= r.id %>">
+                            <button type="submit" class="btn btn-sm btn-danger">🗑</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://jsdelivr.net"></script>
+<script src="/javascripts/advanced.js"></script>
+<script src="/javascripts/ai.js"></script>
+
+</body>
+</html>

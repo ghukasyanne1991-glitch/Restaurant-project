@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить ресторан</title>
+    <link rel="stylesheet" href="/stylesheets/auth-style.css">
+</head>
+<body>
+<div class="form-container">
+    <h1>Добавить новый ресторан</h1>
+
+    <form action="/add-restaurant" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Название ресторана</label>
+            <input type="text" name="name" placeholder="Введите название" required>
+        </div>
+
+        <div class="form-group">
+            <label>Город</label>
+            <input type="text" name="city" placeholder="Например: Ереван" required>
+        </div>
+
+        <div class="form-group">
+            <label>Адрес</label>
+            <input type="text" name="address" placeholder="Улица, дом, город" required>
+        </div>
+
+        <div class="form-group">
+            <label>Тип кухни</label>
+            <input type="text" name="cuisineType" placeholder="Например: Итальянская">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Ценовая категория</label>
+                <select name="priceRange">
+                    <option value="$">$ (Дешево)</option>
+                    <option value="$$">$$ (Средне)</option>
+                    <option value="$$$">$$$ (Дорого)</option>
+                    <option value="$$$$">$$$$ (Люкс)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="text" name="phone" placeholder="+374...">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Широта (Lat)</label>
+                <input type="number" step="any" name="latitude" placeholder="40.78..." required>
+            </div>
+            <div class="form-group">
+                <label>Долгота (Lng)</label>
+                <input type="number" step="any" name="longitude" placeholder="43.84..." required>
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label>Изображение ресторана</label>
+            <input type="file" name="image" accept="image/*" class="file-input" required>
+        </div>
+
+
+
+        <button type="submit" class="submit-btn">Создать ресторан</button>
+    </form>
+    <a href="/restaurants" class="back-link">← Отмена</a>
+</div>
+</body>
+</html>

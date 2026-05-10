@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= restaurant.name %></title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body class="container mt-4 pb-5">
+<div class="row">
+    <!-- ЛЕВАЯ КОЛОНКА (Информация и контент) -->
+    <div class="col-lg-7 order-2 order-lg-1">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="fw-bold"><%= restaurant.name %></h1>
+            <a href="/restaurants" class="btn btn-outline-secondary btn-sm">← Back to List</a>
+        </div>
+
+        <p class="lead">
+            <strong>📍 <%= restaurant.city %>, Armenia</strong><br>
+            <span class="text-muted">Address: <%= restaurant.address %></span>
+        </p>
+
+        <!-- Рейтинг -->
+        <p class="h4 mb-4">
+            Rating: <span class="text-warning">⭐ <%= restaurant.getDataValue('avg_rating') ? parseFloat(restaurant.getDataValue('avg_rating')).toFixed(1) : '0.0' %></span>
+        </p>
+
+        <!-- Кнопка избранного -->
+        <div class='mb-4'>
+            <% if (user) { %>
+                <form method="POST" action="/favorites/<%= isFavorite ? 'remove' : 'add' %>/<%= restaurant.id %>">
+                    <button type="submit" class="btn <%= isFavorite ? 'btn-danger' : 'btn-outline-danger' %> shadow-sm">
+                        <%= isFavorite ? '💔 Remove from Favorites' : '❤️ Add to Favorites' %>
+                    </button>
+                </form>
+            <% } %>
+        </div>
+
+        <!-- ГАЛЕРЕЯ -->
+        <% if (images && images.length > 0) { %>
+            <div id="carousel" class="mb-5 shadow" style="position: relative; width: 100%; height: 450px; overflow: hidden; border-radius: 15px;">
+                <% images.forEach((img, i) => { %>
+                    <img src="<%= img.imageUrl %>" class="slide" style="display: <%= i === 0 ? 'block' : 'none' %>; width: 100%; height: 100%; object-fit: cover;" />
+                <% }) %>
+                <% if (images.length > 1) { %>
+                    <button onclick="prev()" class="btn btn-dark btn-sm rounded-circle" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.8; width: 40px; height: 40px;">←</button>
+                    <button onclick="next()" class="btn btn-dark btn-sm rounded-circle" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); opacity: 0.8; width: 40px; height: 40px;">→</button>
+                <% } %>
+            </div>
+        <% } %>
+
+        <!-- БРОНИРОВАНИЕ -->
+        <section class="Reservation-section mb-5">
+            <% if (user) { %>
+                <% if (user.id === restaurant.ownerId) { %>
+                    <div class="alert alert-info border-0 shadow-sm">🏢 Это ваше заведение. Управление в панели владельца.</div>
+                <% } else { %>
+                    <div class="card p-4 shadow-sm border-0 bg-light">
+                        <h4 class="mb-3">🗓 Забронировать столик</h4>
+                        <form action="/Reservations/add" method="POST">
+                            <input type="hidden" name="restaurantId" value="<%= restaurant.id %>">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Дата и время:</label>
+                                    <input type="datetime-local" name="reservationDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Кол-во гостей:</label>
+                                    <input type="number" name="guestsCount" class="form-control" min="1" max="20" value="2" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Отправить заявку</button>
+                        </form>
+                    </div>
+                <% } %>
+            <% } %>
+        </section>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА (Контакты и уведомления) -->
+    <div class="col-lg-5 order-1 order-lg-2 mb-4">
+        <!-- Уведомления -->
+        <% if (user) { %>
+            <div class="d-flex justify-content-end mb-3">
+                <a href="/notifications" class="btn position-relative p-0" style="font-size: 1.8rem;">
+                    🔔 <span id="notif-badge" class="badge rounded-pill bg-danger" data-user-id="<%= user.id %>"
+                            style="<%= unreadCount > 0 ? '' : 'display: none;' %>; position: absolute; top: 0; right: -5px; font-size: 0.4em;">
+                            <%= unreadCount %>
+                        </span>
+                </a>
+            </div>
+        <% } %>
+
+        <!-- Белая карточка контактов -->
+        <div class="business-info-card shadow border-0 p-4 bg-white" style="border-radius: 16px; position: sticky; top: 20px;">
+            <div class="info-row d-flex justify-content-between align-items-center mb-3">
+                <a href="/restaurants" class="info-link fw-bold text-decoration-none" style="color: #0073bb;">Yummy foods.com</a>
+                <span class="info-icon text-muted">🔗</span>
+            </div>
+            <hr class="opacity-10">
+            <div class="info-row d-flex justify-content-between align-items-center my-3">
+                <span class="info-text fw-medium">(374) 12 345 678</span>
+                <span class="info-icon" style="color: #ff6b9d;">📞</span>
+            </div>
+            <hr class="opacity-10">
+            <div class="info-row d-flex justify-content-between align-items-center my-3">
+                <div class="address-content">
+                    <a href="#" class="fw-bold text-decoration-none" style="color: #0073bb;"><%= t('detail.get_directions') %></a>
+                    <p class="address-text text-muted mb-0 small"><%= restaurant.address %></p>
+                </div>
+                <span class="info-icon" style="color: #ff6b9d;">📍</span>
+            </div>
+            <hr class="opacity-10">
+            <div class="info-row d-flex justify-content-between align-items-center my-3">
+                <a href="/chat/<%= restaurant.ownerId %>" class="fw-bold text-decoration-none" style="color: #0073bb;">
+                    <%= t('chat.message_business') %>
+                </a>
+                <span class="info-icon text-muted">💬</span>
+            </div>
+            <button class="btn btn-outline-secondary w-100 rounded-pill mt-3 fw-bold">
+                ✏️ <%= t('common.suggest_edit') %>
+            </button>
+        </div>
+    </div>
+
+
+<!-- МЕНЮ РЕСТОРАНА В ВИДЕ КАРУСЕЛИ -->
+<div class="card mb-5 shadow-sm border-0 bg-dark text-white">
+    <div class="card-body">
+        <h3 class="card-title mb-4">🍴 Меню заведения (Блюда и Напитки)</h3>
+        <% if (menu && menu.length > 0) { %>
+            <div id="menu-carousel" style="position: relative; width: 100%; height: 400px; overflow: hidden; border-radius: 15px; background: #1a1a1a;">
+
+                <% menu.forEach((item, i) => {
+                    const categoryTag = item.price <= 3500 ? 'drink,bottle' : 'food,dinner';
+
+                    // Основная ссылка (обязательно с размерами!)
+                    let itemImg = `https://loremflickr.com/600/400/${categoryTag}?lock=${i}`;
+
+                    if (item.image && item.image.length > 10) {
+                        if (item.image.includes('cloudinary')) {
+                            itemImg = item.image.replace('/upload/', '/upload/w_800,h_600,c_fill,g_auto/');
+                        } else {
+                            itemImg = item.image;
+                        }
+                    }
+                %>
+                <div class="menu-slide" style="display: <%= i === 0 ? 'block' : 'none' %>; width: 100%; height: 100%; position: relative;">
+                    <!-- ИСПРАВЛЕН onerror: теперь там рабочая ссылка с размерами -->
+                    <img src="<%= itemImg %>"
+                         style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8);"
+                         onerror="this.onerror=null;this.src='https://loremflickr.com/600/400/<%= i %>';" />
+
+                    <div style="position: absolute; bottom: 30px; left: 30px; text-shadow: 2px 2px 8px rgba(0,0,0,1); z-index: 5;">
+                        <h4 class="h2 text-white fw-bold"><%= item.name %></h4>
+                        <p class="h4 text-success fw-bold"><%= item.price %> AMD</p>
+                    </div>
+                </div>
+                <% }); %>
+
+                <!-- Кнопки управления -->
+                <% if (menu.length > 1) { %>
+                    <button onclick="prevMenu()" class="btn btn-light shadow-sm" style="position: absolute; left: 15px; top: 50%; z-index: 100; border-radius: 50%; width: 45px; height: 45px; opacity: 0.7; transform: translateY(-50%); font-weight: bold;">❮</button>
+                    <button onclick="nextMenu()" class="btn btn-light shadow-sm" style="position: absolute; right: 15px; top: 50%; z-index: 100; border-radius: 50%; width: 45px; height: 45px; opacity: 0.7; transform: translateY(-50%); font-weight: bold;">❯</button>
+                <% } %>
+            </div>
+        <% } else { %>
+            <p class="text-muted">Меню временно недоступно</p>
+        <% } %>
+    </div>
+</div>
+
+
+<hr>
+
+<div class="row">
+
+
+    <!-- Блок отзывов -->
+    <div class="col-md-7">
+        <h2 class="mt-4">Customer Reviews</h2>
+        <div class="list-group mb-5">
+            <% if (reviews && reviews.length > 0) { %>
+                <% reviews.forEach(r => { %>
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong><%= r.User ? r.User.username : 'Anonymous' %></strong>
+                            <span class="text-warning">⭐ <%= r.rating %></span>
+                        </div>
+                        <p class="mb-1 mt-2"><%= r.comment %></p>
+                        <small class="text-muted"><%= new Date(r.createdAt).toLocaleDateString() %></small>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No reviews yet. Be the first!</p>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="col-md-5">
+        <div class="card p-3 mb-4 shadow-sm border-primary">
+            <h3>Actions</h3>
+            <button type="button" onclick="payNow('<%= restaurant.name %>', 10)" class="btn btn-primary w-100 mb-3">Pay $10</button>
+        </div>
+
+        <% if (user) { %>
+            <div class="card p-3 shadow-sm">
+                <h3>Write a Review</h3>
+                <form action="/restaurant/<%= restaurant.id %>/review" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Rating:</label>
+                        <select name="rating" class="form-select">
+                            <option value="5">5 ⭐⭐⭐⭐⭐</option>
+                            <option value="4">4 ⭐⭐⭐⭐</option>
+                            <option value="3">3 ⭐⭐⭐</option>
+                            <option value="2">2 ⭐⭐</option>
+                            <option value="1">1 ⭐</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Comment:</label>
+                        <textarea name="comment" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Добавить фото (необязательно)</label>
+                        <input type="file" name="image" accept="image/*">
+                    </div>
+                    <button class="btn btn-success w-100">Submit Review</button>
+                </form>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Управление галереей (только владелец/админ) -->
+<% if (user && (user.id === restaurant.ownerId || user.role === 'admin')) { %>
+    <div class="alert alert-secondary mt-5">
+        <h3>Manage Gallery</h3>
+        <div class="d-flex flex-wrap gap-3 mt-3">
+            <% images.forEach(img => { %>
+                <div class="text-center bg-white p-2 rounded shadow-sm">
+                    <img src="<%= img.imageUrl %>" width="120" height="80" class="d-block mb-2 rounded" style="object-fit: cover;" />
+                    <form action="/delete-image/<%= img.id %>" method="POST" onsubmit="return confirm('Delete this image?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+<% } %>
+
+        <button type="submit" class="btn btn-success w-100">Отправить заявку</button>
+    </form>
+</div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/javascripts/notifications.js"></script>
+<script src="/javascripts/payment.js"></script>
+<script src="/javascripts/carousel.js"></script>
+<script src="/javascripts/reservation.js"></script>
+</body>
+</html>

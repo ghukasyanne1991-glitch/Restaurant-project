@@ -1,0 +1,34 @@
+{
+    "nav": {
+    "home": "Главная",
+        "restaurants": "Рестораны",
+        "nearby": "Поблизости",
+        "login": "Войти",
+        "logout": "Выйти",
+        "admin": "Админ"
+},
+    "search": {
+    "placeholder": "Найти ресторан...",
+        "button": "Поиск",
+        "city": "Город",
+        "cuisine": "Кухня",
+        "price": "Цена"
+},
+    "detail": {
+    "address": "Адрес",
+        "rating": "Рейтинг",
+        "menu": "Меню",
+        "gallery": "Галерея",
+        "add_review": "Написать отзыв",
+        "reviews": "Отзывы",
+        "comment": "Комментарий",
+        "submit": "Отправить",
+        "pay_button": "Оплатить 10$"
+},
+    "cities": {
+    "yerevan": "Ереван",
+        "gyumri": "Гюмри",
+        "dilijan": "Дилижан",
+        "sevan": "Севан"
+}
+}

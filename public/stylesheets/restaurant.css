@@ -1,0 +1,22 @@
+.lang-switcher form {
+    margin: 0;
+    display: inline;
+}
+.lang-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lang-btn:hover {
+    background: #f0f0f0;
+}
+
+.lang-btn.active {
+    border-color: #007bff;
+    background: #e7f1ff;
+    font-weight: bold;
+}

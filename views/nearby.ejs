@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="<%= currentLng %>">
+<head>
+    <meta charset="UTF-8">
+    <title><%= t('nav.nearby') %></title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel='stylesheet' href='/stylesheets/nearby.css' />
+</head>
+<body>
+<header style="padding: 10px; background: rgb(68,107,189); color: white;">
+    <a href="/" style="color: white;"><%= t('nav.home') %></a> |
+    <span><%= t('nav.nearby') %></span>
+
+    <select name="cuisineType" onchange="applyFilter(this.value)" style="margin-left: 20px;">
+        <option value=""><%= t('search.cuisine') %></option>
+        <% categories.forEach(c => { %>
+            <option value="<%= c.cuisineType %>" <%= selectedCuisine === c.cuisineType ? 'selected' : '' %>>
+                <%= c.cuisineType %>
+            </option>
+        <% }) %>
+    </select>
+</header>
+
+<div class="nearby-container">
+    <!-- Единственная карта здесь -->
+    <div id="map"></div>
+
+    <div class="side-list">
+        <button onclick="getLocation(this)" style="width: 100%; padding: 10px; margin-bottom: 10px;">
+            📍 <%= t('nearby.find_me') || 'Найти ближайшие' %>
+        </button>
+
+        <% if (restaurants.length > 0) { %>
+            <% restaurants.forEach(r => { %>
+                <div class="res-item" onclick="zoomToRestaurant('<%= r.id %>', <%= r.latitude %>, <%= r.longitude %>)">
+                    <strong><%= r.name %></strong>
+                    <p style="margin: 5px 0; font-size: 0.9em;">
+                         <%= parseFloat(r.getDataValue('distance')).toFixed(2) %> <%= t('common.km') || 'км' %>
+                    </p>
+                    <a href="/restaurant/<%= r.id %>"><%= t('View Details') %></a>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p><%= t('search.no_results') %></p>
+        <% } %>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    window.restaurantsData = <%- JSON.stringify(restaurants) %>;
+    window.userCoords = <%- JSON.stringify(userCoords) %>;
+
+    window.translations = {
+        searching: "<%= t('common.searching') %>",
+        needLocation: "<%= t('nearby.need_location') %>",
+        youAreHere: "<%= t('nearby.you_are_here') %>",
+        menu: "<%= t('detail.menu') %>"
+    };
+</script>
+
+<script src="/javascripts/nearby.js"></script>
+
+</body>
+</html>

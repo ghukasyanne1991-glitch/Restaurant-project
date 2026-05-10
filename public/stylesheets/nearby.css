@@ -1,0 +1,77 @@
+body {
+    padding: 20px;
+    background: #ffffff;
+}
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgb(255, 255, 255);
+}
+.restaurant-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.2s;
+}
+.restaurant-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.btn-location {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+.btn-location:disabled {
+    background: #ccc;
+}
+
+.nearby-container {
+    display: flex;
+    height: calc(100vh - 100px);
+    margin-top: 20px;
+}
+.side-list {
+    flex: 1; overflow-y: auto;
+    padding: 15px;
+    border-left: 1px solid #ddd;
+}
+#map {
+    flex: 3;
+    height: 100%;
+}
+.res-item {
+    cursor: pointer; padding: 10px;
+    border-bottom: 1px solid #eee;
+    transition: 0.3s;
+}
+.res-item:hover {
+    background: #f9f9f9;
+}
+
+.nearby-container {
+    display: flex;
+    height: 600px;
+    width: 100%;
+    margin-top: 10px;
+}
+#map {
+    flex: 3;
+    height: 100% !important;
+}
+.side-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    border-left: 1px solid #ddd;
+}

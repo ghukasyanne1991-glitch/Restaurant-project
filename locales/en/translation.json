@@ -1,0 +1,34 @@
+{
+    "nav": {
+    "home": "Home",
+        "restaurants": "Restaurants",
+        "nearby": "Nearby",
+        "login": "Login",
+        "logout": "Logout",
+        "admin": "Admin"
+},
+    "search": {
+    "placeholder": "Find a restaurant...",
+        "button": "Search",
+        "city": "City",
+        "cuisine": "Cuisine",
+        "price": "Price"
+},
+    "detail": {
+    "address": "Address",
+        "rating": "Rating",
+        "menu": "Menu",
+        "gallery": "Gallery",
+        "add_review": "Write a review",
+        "reviews": "Reviews",
+        "comment": "Comment",
+        "submit": "Submit",
+        "pay_button": "Pay $10"
+},
+    "cities": {
+    "yerevan": "Yerevan",
+        "gyumri": "Gyumri",
+        "dilijan": "Dilijan",
+        "sevan": "Sevan"
+}
+}

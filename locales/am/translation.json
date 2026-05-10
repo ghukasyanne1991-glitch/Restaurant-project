@@ -1,0 +1,34 @@
+{
+    "nav": {
+    "home": "Գլխավոր",
+        "restaurants": "Ռեստորաններ",
+        "nearby": "Մոտակայքում",
+        "login": "Մուտք",
+        "logout": "Ելք",
+        "admin": "Ադմին"
+},
+    "search": {
+    "placeholder": "Փնտրել ռեստորան...",
+        "button": "Փնտրել",
+        "city": "Քաղաք",
+        "cuisine": "Խոհանոց",
+        "price": "Գին"
+},
+    "detail": {
+    "address": "Հասցե",
+        "rating": "Վարկանիշ",
+        "menu": "Մենյու",
+        "gallery": "Պատկերասրահ",
+        "add_review": "Թողնել կարծիք",
+        "reviews": "Կարծիքներ",
+        "comment": "Մեկնաբանություն",
+        "submit": "Ուղարկել",
+        "pay_button": "Վճարել 10$"
+},
+    "cities": {
+    "yerevan": "Երևան",
+        "gyumri": "Գյումրի",
+        "dilijan": "Դիլիջան",
+        "sevan": "Սևան"
+}
+}

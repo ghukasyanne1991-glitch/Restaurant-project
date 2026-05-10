@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body>
+<header>
+  <nav>
+    <% if (user) { %>
+      <!-- Если пользователь залогинен -->
+      <span>Вы вошли как: <strong><%= user.username %></strong> (<%= user.role %>)</span>
+      <a href="/auth/logout" style="margin-left: 15px;">Выйти</a>
+    <% } else { %>
+      <!-- Если пользователь гость -->
+      <a href="/auth/login">Войти</a> |
+      <a href="/auth/register">Регистрация</a>
+    <% } %>
+  </nav>
+</header>
+
+<hr>
+
+<h1>Welcome to <%= title %></h1>
+
+<div class="actions">
+  <a href="/restaurants">View Restaurants</a>
+
+  <% if (user && (user.role === 'owner' || user.role === 'admin')) { %>
+    | <a href="/add-restaurant">Add New Restaurant</a>
+  <% } %>
+</div>
+
+
+<% if (user && user.role === 'admin') { %>
+    <div class="admin-badge" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+        <strong>Админ-секция:</strong>
+        <a href="/admin/dashboard">Панель управления</a> |
+        <a href="/admin/reviews">Модерация отзывов</a>
+    </div>
+<% } %>
+
+
+</body>
+</html>

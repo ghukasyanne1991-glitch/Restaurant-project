@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="<%= currentLng %>"> <!-- Используем текущий язык -->
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light px-4 border-bottom">
+    <div class="container-fluid justify-content-between">
+        <div class="d-flex align-items-center">
+            <% if (user) { %>
+                <span class="navbar-text me-3">
+          <%= t('welcome') || 'Привет' %>, <strong><%= user.username %></strong>!
+        </span>
+                <a href="/favorites" class="nav-link px-2">
+                    <%= t('nav.favorites') || 'Избранное' %>
+                </a>
+                <a href="/Reservations/my" class="nav-link px-2">
+                    <%= t('nav.my_reservations') || 'Мои брони' %>
+                </a>
+
+                <% if (user.role === 'owner') { %>
+                    <a href="/add-restaurant" class="btn btn-sm btn-success ms-2">
+                        <%= t('nav.add_restaurant') || 'Добавить ресторан' %>
+                    </a>
+                <% } %>
+
+                <% if (user.role === 'admin') { %>
+                    <a href="/admin/dashboard" class="btn btn-sm btn-danger ms-2">
+                        <%= t('nav.admin') %>
+                    </a>
+                <% } %>
+
+                <a href="/auth/logout" class="nav-link px-2 text-muted ms-3">
+                    <%= t('nav.logout') %>
+                </a>
+            <% } else { %>
+                <a href="/auth/login" class="nav-link px-2">
+                    <%= t('nav.login') %>
+                </a>
+                <a href="/auth/register" class="nav-link px-2">
+                    <%= t('nav.register') || 'Регистрация' %>
+                </a>
+            <% } %>
+
+            <!-- Переключатель языков -->
+            <form action="/auth/set-language" method="POST" class="ms-3 d-inline">
+                <select name="lng" onchange="this.form.submit()" class="form-select form-select-sm">
+                    <option value="ru" <%= currentLng === 'ru' ? 'selected' : '' %>>RU</option>
+                    <option value="am" <%= currentLng === 'am' ? 'selected' : '' %>>AM</option>
+                    <option value="en" <%= currentLng === 'en' ? 'selected' : '' %>>EN</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

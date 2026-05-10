@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Payment</title>
+</head>
+<body>
+<div class="container" style="text-align: center; margin-top: 50px;">
+    <% if (typeof status !== 'undefined' && status === 'success') { %>
+        <h2 style="color: green;">Payment Successful!</h2>
+        <p>Thank you for your support.</p>
+        <a href="/restaurants" class="btn">Go back to restaurants</a>
+
+    <% } else if (typeof status !== 'undefined' && status === 'cancel') { %>
+        <h2 style="color: red;">Payment Cancelled</h2>
+        <p>The transaction was not completed.</p>
+        <a href="/restaurants" class="btn">Try again</a>
+
+    <% } else { %>
+        <h2>Payment Information</h2>
+        <p>No active payment session found.</p>
+        <a href="/restaurants" class="btn">View Restaurants</a>
+    <% } %>
+</div>
+
+<script src="/javascripts/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Моё избранное</title>
+    <link rel="stylesheet" href="/stylesheets/auth-style.css">
+</head>
+<body>
+<div class="form-container" style="max-width: 800px;">
+    <h2>❤️ Моё избранное</h2>
+    <a href="/restaurants">← Ко всем ресторанам</a>
+
+    <% if (restaurants && restaurants.length > 0) { %>
+        <div class="restaurant-list">
+            <% restaurants.forEach(r => { %>
+                <div class="card" style="border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 10px;">
+                    <h3><%= r.name %></h3>
+                    <p>Адрес: <%= r.address %></p>
+
+                    <!-- Достаем виртуальное поле avg_rating -->
+                    <p>Рейтинг: ⭐ <%= r.getDataValue('avg_rating') ? parseFloat(r.getDataValue('avg_rating')).toFixed(1) : '0.0' %></p>
+
+                    <% if (r.image) { %>
+                        <img src="<%= r.image %>" width="150" style="border-radius: 5px; margin-bottom: 10px;">
+                    <% } %>
+
+                    <form method="POST" action="/restaurants/<%= r.id %>/unfavorite">
+                        <button type="submit" class="submit-btn" style="background: #dc3545; width: auto; padding: 8px 15px;">
+                            💔 Удалить из избранного
+                        </button>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p style="margin-top: 20px;">Ваш список избранного пока пуст.</p>
+    <% } %>
+</div>
+</body>
+</html>

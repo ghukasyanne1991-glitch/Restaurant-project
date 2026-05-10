@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Регистрация</title>
+    <style>.error { color: red; }</style>
+</head>
+<body>
+<h2>Регистрация</h2>
+
+<form action="/auth/register" method="POST">
+    <input name="username" type="text" placeholder="Username" required/><br><br>
+    <input name="email" type="email" placeholder="Email" required/><br><br>
+    <input name="password" type="password" placeholder="Password" required/><br><br>
+
+    <label>Зарегистрироваться как:</label>
+    <select name="role">
+        <option value="user">Пользователь</option>
+        <option value="owner">Владелец ресторана</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Создать аккаунт</button>
+</form>
+
+<p>Уже есть аккаунт? <a href="/auth/login">Войти</a></p>
+</body>
+</html>

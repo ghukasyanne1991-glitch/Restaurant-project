@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body>
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📊 Analytics Dashboard</h1>
+        <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm">Вернуться в админку</a>
+    </div>
+
+    <div class="row mt-4">
+        <!-- График роста пользователей -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="card-title">📈 Рост аудитории</h5>
+                <!-- ПЕРЕДАЕМ ДАННЫЕ В JS -->
+                <canvas id="usersChart"
+                        data-stats='<%- JSON.stringify(usersGrowth) %>'>
+                </canvas>
+            </div>
+        </div>
+
+        <!-- График популярных ресторанов -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3">
+                <h5 class="card-title">⭐ Топ ресторанов (отзывы)</h5>
+                <!-- ПЕРЕДАЕМ ДАННЫЕ В JS -->
+                <canvas id="restaurantsChart"
+                        data-stats='<%- JSON.stringify(topRestaurants) %>'>
+                </canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Сначала библиотека, потом твой файл с логикой -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/javascripts/analytics.js"></script>
+</body>
+</html>
